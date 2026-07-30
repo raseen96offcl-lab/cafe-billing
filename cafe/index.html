@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+  <meta name="theme-color" content="#2c1a0e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <title>Talbina Cafe — POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header id="appHeader">
+    <div class="hdr-inner">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img id="headerLogo" src="images/logo.jpeg" alt="Talbina Cafe"/>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TALBINA CAFE</span>
+          <span class="brand-tagline">Point of Sale</span>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button class="hdr-icon-btn" id="cartHeaderBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59L5.25 14c-.17.28-.25.61-.25.96C5 16.1 5.9 17 7 17h12v-2H7.42a.25.25 0 0 1-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03L23.58 6a1 1 0 0 0-.88-1.47H5.21L4.27 2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════ BOTTOM NAV ══════════════════ -->
+  <nav id="bottomNav">
+    <button class="bnav-btn active" data-view="pos">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      <span>Menu</span>
+    </button>
+    <button class="bnav-btn" data-view="cart">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59L5.25 14c-.17.28-.25.61-.25.96C5 16.1 5.9 17 7 17h12v-2H7.42a.25.25 0 0 1-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03L23.58 6a1 1 0 0 0-.88-1.47H5.21L4.27 2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      <span>Cart</span>
+    </button>
+    <button class="bnav-btn" data-view="reports">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      <span>Reports</span>
+    </button>
+    <button class="bnav-btn" data-view="admin">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z"/></svg>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════ MAIN VIEWS ══════════════════ -->
+  <main id="appMain">
+
+    <!-- ─── POS VIEW ─── -->
+    <section class="view" id="view-pos">
+      <div class="view-search">
+        <svg viewBox="0 0 24 24" width="17" height="17" class="search-ico"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="search" id="menuSearch" placeholder="Search menu items…" autocomplete="off" autocorrect="off"/>
+      </div>
+      <div class="cat-scroll" id="catTabs"></div>
+      <div id="menuGrid"></div>
+    </section>
+
+    <!-- ─── CART VIEW ─── -->
+    <section class="view" id="view-cart">
+      <div class="view-hdr">
+        <h2 class="view-title">Current Order</h2>
+        <div class="view-hdr-actions">
+          <button class="ghost-btn danger-ghost" id="clearCartBtn">Clear All</button>
+          <button class="ghost-btn" id="newBillBtn">New Bill</button>
+        </div>
+      </div>
+      <div id="cartEmpty" class="empty-state">
+        <div class="empty-ico">
+          <svg viewBox="0 0 24 24" width="52" height="52"><path fill="currentColor" d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59L5.25 14c-.17.28-.25.61-.25.96C5 16.1 5.9 17 7 17h12v-2H7.42a.25.25 0 0 1-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03L23.58 6a1 1 0 0 0-.88-1.47H5.21L4.27 2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <p>Cart is empty</p>
+        <span>Add items from the menu tab</span>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartFooter" class="cart-footer hidden">
+        <div class="bill-meta">
+          <span>Bill # <strong id="billNumDisplay">—</strong></span>
+          <span id="billDateDisplay"></span>
+        </div>
+        <div class="summary-block">
+          <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">₹0</span></div>
+          <div class="sum-row"><span>GST (<span id="taxPctLabel">5</span>%)</span><span id="sumTax">₹0</span></div>
+          <div class="sum-row sum-total"><span>Total</span><span id="sumTotal">₹0</span></div>
+        </div>
+        <button class="cta-btn" id="checkoutBtn">Proceed to Payment</button>
+      </div>
+    </section>
+
+    <!-- ─── REPORTS VIEW ─── -->
+    <section class="view" id="view-reports">
+      <div class="view-hdr">
+        <h2 class="view-title">Reports</h2>
+        <span class="today-label" id="reportDate"></span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card accent">
+          <span class="stat-lbl">Today's Sales</span>
+          <span class="stat-val" id="rSales">₹0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-lbl">Bills Today</span>
+          <span class="stat-val" id="rBills">0</span>
+        </div>
+        <div class="stat-card full">
+          <span class="stat-lbl">Items Sold Today</span>
+          <span class="stat-val" id="rItems">0</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">Best Sellers</h3>
+      <div id="bestSellers" class="best-list"></div>
+
+      <h3 class="section-title" style="margin-top:22px">Bill History</h3>
+      <div class="view-search" style="margin-bottom:10px">
+        <svg viewBox="0 0 24 24" width="17" height="17" class="search-ico"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="search" id="billSearch" placeholder="Search by bill no. or item name…" autocomplete="off"/>
+      </div>
+      <div id="billHistory" class="bill-history"></div>
+    </section>
+
+    <!-- ─── ADMIN VIEW ─── -->
+    <section class="view" id="view-admin">
+      <!-- Lock screen -->
+      <div id="adminLock" class="lock-screen">
+        <div class="lock-card">
+          <div class="lock-icon-wrap">
+            <svg viewBox="0 0 24 24" width="36" height="36"><path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </div>
+          <h2>Admin Panel</h2>
+          <p>Enter password to unlock</p>
+          <form id="adminLoginForm" novalidate>
+            <input type="password" id="adminPassInput" placeholder="Password" autocomplete="current-password"/>
+            <button type="submit" class="cta-btn">Unlock</button>
+          </form>
+          <p class="lock-err hidden" id="adminErr">Incorrect password. Try again.</p>
+          <p class="lock-hint">Default: <strong>admin123</strong></p>
+        </div>
+      </div>
+
+      <!-- Admin content -->
+      <div id="adminContent" class="hidden">
+        <div class="view-hdr">
+          <h2 class="view-title">Admin Panel</h2>
+          <button class="ghost-btn" id="adminLockBtn">Lock</button>
+        </div>
+        <div class="admin-tabs">
+          <button class="atab active" data-atab="menu">Menu</button>
+          <button class="atab" data-atab="branding">Branding</button>
+          <button class="atab" data-atab="settings">Settings</button>
+        </div>
+
+        <!-- Menu tab -->
+        <div class="atab-pane active" id="atab-menu">
+          <button class="cta-btn outline-btn" id="addItemBtn" style="margin-bottom:12px">+ Add New Item</button>
+          <div id="adminMenuList"></div>
+        </div>
+
+        <!-- Branding tab -->
+        <div class="atab-pane" id="atab-branding">
+          <div class="upload-card">
+            <h3>Cafe Logo</h3>
+            <p>Upload your cafe logo. It will appear in the header and on receipts.</p>
+            <div class="upload-preview-wrap">
+              <img id="logoPrev" src="images/logo.jpeg" alt="Logo preview"/>
+            </div>
+            <label class="file-label" for="logoUpload">Choose Logo Image</label>
+            <input type="file" id="logoUpload" accept="image/*" class="file-hidden"/>
+            <p class="upload-hint">JPG, PNG or SVG · Recommended: square image</p>
+          </div>
+          <div class="upload-card">
+            <h3>UPI Payment QR Code</h3>
+            <p>Upload your UPI QR code. Customers will see this during checkout.</p>
+            <div class="upload-preview-wrap qr-preview-wrap">
+              <img id="qrPrev" src="images/qr.jpeg" alt="QR code preview"/>
+            </div>
+            <label class="file-label" for="qrUpload">Choose QR Code Image</label>
+            <input type="file" id="qrUpload" accept="image/*" class="file-hidden"/>
+            <p class="upload-hint">JPG or PNG of your UPI / GPay QR code</p>
+          </div>
+        </div>
+
+        <!-- Settings tab -->
+        <div class="atab-pane" id="atab-settings">
+          <div class="settings-form">
+            <div class="sf-row">
+              <label>Cafe Name</label>
+              <input type="text" id="setCafeName" placeholder="Talbina Cafe"/>
+            </div>
+            <div class="sf-row">
+              <label>Admin Password</label>
+              <input type="text" id="setPass" placeholder="admin123"/>
+            </div>
+            <div class="sf-row">
+              <label>GST Percentage (%)</label>
+              <input type="number" id="setTax" min="0" max="100" step="0.5" placeholder="5"/>
+            </div>
+            <div class="sf-row">
+              <label>Receipt Footer Text</label>
+              <input type="text" id="setFooter" placeholder="Thank you for visiting!"/>
+            </div>
+            <button class="cta-btn" id="saveSettingsBtn">Save Settings</button>
+            <div class="settings-danger">
+              <button class="cta-btn outline-btn" id="exportBtn">Export Data Backup</button>
+              <button class="cta-btn danger-btn" id="resetBtn">Reset All Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════ MODALS ══════════════════ -->
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay hidden" id="checkoutModal">
+    <div class="modal-sheet">
+      <div class="modal-hdr">
+        <h3>Payment</h3>
+        <button class="modal-close" data-modal="checkoutModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="co-qr-section">
+        <p class="co-qr-title">Scan &amp; Pay</p>
+        <div class="co-qr-frame">
+          <img id="checkoutQrImg" src="images/qr.jpeg" alt="UPI QR Code"/>
+        </div>
+        <p class="co-qr-hint">Pay via Google Pay, PhonePe or any UPI app</p>
+      </div>
+      <div class="co-amount">
+        <span>Total Amount</span>
+        <span class="co-total" id="coTotal">₹0</span>
+      </div>
+      <button class="cta-btn" id="completeBillBtn">Payment Done — Print Bill</button>
+      <button class="cta-btn outline-btn" data-modal="checkoutModal" style="margin-top:8px">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-overlay hidden" id="receiptModal">
+    <div class="modal-sheet receipt-sheet">
+      <div class="modal-hdr">
+        <h3>Bill Saved</h3>
+        <button class="modal-close" data-modal="receiptModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div id="receiptBody" class="receipt-body"></div>
+      <button class="cta-btn" id="printBillBtn">Print / Save as PDF</button>
+      <button class="cta-btn outline-btn" id="startNewBillBtn" style="margin-top:8px">New Bill</button>
+    </div>
+  </div>
+
+  <!-- Bill Detail Modal -->
+  <div class="modal-overlay hidden" id="billDetailModal">
+    <div class="modal-sheet receipt-sheet">
+      <div class="modal-hdr">
+        <h3>Bill Details</h3>
+        <button class="modal-close" data-modal="billDetailModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div id="billDetailBody" class="receipt-body"></div>
+      <button class="cta-btn" id="printOldBillBtn">Print Bill</button>
+    </div>
+  </div>
+
+  <!-- Item Edit/Add Modal -->
+  <div class="modal-overlay hidden" id="itemModal">
+    <div class="modal-sheet">
+      <div class="modal-hdr">
+        <h3 id="itemModalTitle">Menu Item</h3>
+        <button class="modal-close" data-modal="itemModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <form id="itemForm" novalidate>
+        <input type="hidden" id="editItemId"/>
+        <div class="sf-row">
+          <label>Item Name <span class="req">*</span></label>
+          <input type="text" id="editItemName" placeholder="e.g. Chicken Wrap" required/>
+        </div>
+        <div class="sf-row">
+          <label>Price (₹) <span class="req">*</span></label>
+          <input type="number" id="editItemPrice" placeholder="e.g. 120" min="1" step="1" required/>
+        </div>
+        <div class="sf-row">
+          <label>Category <span class="req">*</span></label>
+          <div class="cat-input-row">
+            <select id="editItemCat"></select>
+            <input type="text" id="editItemNewCat" placeholder="New category…"/>
+          </div>
+          <p class="field-hint">Select existing or type a new category name</p>
+        </div>
+        <div class="item-form-actions">
+          <button type="submit" class="cta-btn" id="saveItemBtn">Save Item</button>
+          <button type="button" class="cta-btn danger-btn hidden" id="deleteItemBtn">Delete Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay hidden" id="confirmModal">
+    <div class="modal-sheet confirm-sheet">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMsg">Are you sure?</p>
+      <div class="confirm-actions">
+        <button class="cta-btn danger-btn" id="confirmYesBtn">Yes, Continue</button>
+        <button class="cta-btn outline-btn" data-modal="confirmModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
